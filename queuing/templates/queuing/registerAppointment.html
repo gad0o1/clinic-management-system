@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'queuing/style.css' %}?v=6">
+</head>
+<body class="users-page-body">
+    <main class="users-page">
+        <section class="users-card">
+            <div class="users-header">
+
+                <form method="post" class="users-form">
+                    <h1>{{ page_title }}</h1>
+                    {% csrf_token %}
+                    <label>
+                        First Name
+                        <input type="text" name="first_name" required>
+                    </label>
+                    <label>
+                        Last Name
+                        <input type="text" name="last_name" required>
+                    </label>
+                    <label>
+                        phone number
+                        <input type="text" name="phone_number" required>
+                    </label>
+                    <label>
+                        gender
+                        <input type="text" name="gender" required>
+                    </label>
+                    <label>
+                        date of birth
+                        <input type="date" name="dob" required>
+                    </label>
+                    <label>
+                        date of appointment
+                        <input type="date" name="doa" required>
+                    </label>
+                    <button type="submit" class="users-form-submit">Add appointment</button>
+                </form>
+            </div>
+            </section>
+
+            {% if messages %}
+                <div class="users-notices">
+                    {% for message in messages %}
+                        <p class="users-notice users-notice-success">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if form_error %}
+                <p class="users-notice users-notice-error">{{ form_error }}</p>
+            {% endif %}
+        </section>
+    </main>
+    <script src="{% static 'users/script.js' %}"></script>
+</body>
+</html>

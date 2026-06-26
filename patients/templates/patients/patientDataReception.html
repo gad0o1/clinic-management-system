@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'patients/style.css' %}?v=5">
+</head>
+<body class="patients-page-body">
+    <main class="patients-page">
+        <section class="patients-card">
+            <div class="patients-header">
+                <div>
+                    <p class="patients-eyebrow">Clinic records</p>
+                    <h1>{{ page_title }}</h1>
+                </div>
+                <span class="patients-count">{{ patients|length }} records</span>
+            </div>
+
+            {% if patients %}
+                <div class="patients-table-wrap">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Gender</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient in patients %}
+                                <tr>
+                                    <td>{{ patient.full_name }}</td>
+                                    <td>{{ patient.phone_number }}</td>
+                                    <td>{{ patient.gender }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="patients-empty">No patients found in the database.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

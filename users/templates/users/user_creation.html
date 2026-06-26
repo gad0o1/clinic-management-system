@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'users/style.css' %}?v=6">
+</head>
+<body class="users-page-body">
+    <main class="users-page">
+        <section class="users-card">
+            <div class="users-header">
+                <div>
+                    <p class="users-eyebrow">Administration</p>
+                    <h1>{{ page_title }}</h1>
+                    <p class="users-copy">
+                        Manage clinic users from one place.
+                    </p>
+                </div>
+                <a class="users-button" href="{% url 'manage_users' %}">Manage Users</a>
+                <details class="users-creator {% if show_form %}is-open{% endif %}" {% if show_form %}open{% endif %}>
+                    <summary class="users-button">Create User</summary>
+                    
+                    
+                    <section class="users-form-panel" data-user-form-panel>
+                        <h2>Create Receptionist Account</h2>
+                        <form method="post" class="users-form">
+                            {% csrf_token %}
+                            <label>
+                                First Name
+                                <input type="text" name="first_name" required>
+                            </label>
+                            <label>
+                                Last Name
+                                <input type="text" name="last_name" required>
+                            </label>
+                            <label>
+                                Email
+                                <input type="email" name="email" required>
+                            </label>
+                            <label>
+                                Password
+                                <input type="password" name="password" minlength="8" required>
+                            </label>
+                            <label>
+                                Confirm Password
+                                <input type="password" name="confirm_password" minlength="8" required>
+                            </label>
+                            <p class="users-form-note">This will create a receptionist account for your clinic.</p>
+                            <button type="submit" class="users-form-submit">Create Receptionist</button>
+                        </form>
+                    </section>
+                </details>
+            </div>
+
+            {% if messages %}
+                <div class="users-notices">
+                    {% for message in messages %}
+                        <p class="users-notice users-notice-success">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if form_error %}
+                <p class="users-notice users-notice-error">{{ form_error }}</p>
+            {% endif %}
+
+        </section>
+    </main>
+
+
+    <script src="{% static 'users/script.js' %}"></script>
+</body>
+</html>

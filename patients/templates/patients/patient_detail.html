@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'patients/style.css' %}?v=5">
+</head>
+<body class="patients-page-body">
+    <main class="patients-page">
+        <section class="patients-card patient-detail-card">
+            <div class="patients-header">
+                <div>
+                    <p class="patients-eyebrow">Patient profile</p>
+                    <h1>{{ patient.full_name }}</h1>
+                </div>
+                <a class="back-link" href="{% url 'all_patients' %}">Back to patients</a>
+            </div>
+
+            <div class="patient-meta-grid">
+                <article class="patient-meta">
+                    <span class="patient-meta-label">Phone number</span>
+                    <strong>{{ patient.phone_number }}</strong>
+                </article>
+                <article class="patient-meta">
+                    <span class="patient-meta-label">Gender</span>
+                    <strong>{{ patient.gender }}</strong>
+                </article>
+                <article class="patient-meta">
+                    <span class="patient-meta-label">Date of birth</span>
+                    <strong>{{ patient.date_of_birth }}</strong>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'mainapp/style.css' %}">
+</head>
+<body class="dashboard-page dashboard-reception">
+    <main class="dashboard-shell">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">{{ role_label }}</p>
+                <h1>{{ page_title }}</h1>
+                <p class="hero-copy">
+                    Good evening, {{ welcome_name }}. Keep the front desk moving by checking in arrivals, handling calls, and confirming appointments.
+                </p>
+            </div>
+            <div class="hero-panel">
+                <span class="panel-label">Next booking</span>
+                <strong>{{ next_slot }}</strong>
+                <span class="panel-note">Make sure the room is ready</span>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-label">Waiting check-ins</span>
+                <strong>{{ waiting_checkins }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Booked today</span>
+                <strong>{{ booked_today }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Calls to make</span>
+                <strong>{{ calls_to_make }}</strong>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel">
+                <div class="panel-heading">
+                    <h2>Front desk queue</h2>
+                    <span>Patient flow</span>
+                </div>
+                <div class="queue-list">
+                    {% for item in queue_items %}
+                        <div class="queue-item">
+                            <div>
+                                <strong>{{  item.patient.full_name }}</strong>
+                                <p>{{ item.status }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="panel accent-panel">
+                <div class="panel-heading">
+                    <h2>Quick actions</h2>
+                    <span>Reception tools</span>
+                </div>
+                <div class="action-list">
+                    <a href="{% url 'registerAppointment' %}" class="action-link">Register patient appointment</a>
+                    <a href="{% url 'editQueue' %}" class="action-link">Edit queue</a>
+                    <a href="{% url 'patientDataReception' %}" class="action-link">Lookup patient data</a>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'mainapp/style.css' %}?v=8">
+</head>
+<body class="dashboard-page dashboard-doctor">
+    <nav class="doctor-navbar" aria-label="Doctor dashboard navigation">
+        <a href="{% url 'all_patients' %}" class="nav-button">Patients 👤</a>
+        <a href="{% url 'user_creation' %}" class="nav-button">Users ⚙</a>
+        <details class="nav-dropdown">
+            <summary class="nav-button nav-dropdown-toggle">Language ▾</summary>
+            <div class="nav-dropdown-menu" aria-label="Language options">
+                <a href="#" class="nav-dropdown-item">عربي</a>
+                <a href="#" class="nav-dropdown-item">English</a>
+            </div>
+        </details>
+        <form
+            action="{% url 'logout' %}"
+            method="post"
+            class="nav-logout-form"
+            onsubmit="return confirm('Are you sure you want to log out?');"
+        >
+            {% csrf_token %}
+            <button type="submit" class="nav-button nav-button-danger">Logout 🚪</button>
+        </form>
+    </nav>
+
+    <main class="dashboard-shell">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">{{ role_label }}</p>
+                <h1>{{ page_title }}</h1>
+                <p class="hero-copy">
+                    Welcome back, {{ welcome_name }}. Today's queue is moving steadily, and you can jump into the next case from here.
+                </p>
+            </div>
+            <div class="hero-panel">
+                <span class="panel-label">Next slot</span>
+                <strong>{{ next_slot }}</strong>
+                <span class="panel-note">Keep the consultation flow smooth</span>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-label">Pending patients</span>
+                <strong>{{ pending_patients }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Completed consults</span>
+                <strong>{{ completed_consults }}</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Follow-ups</span>
+                <strong>{{ follow_ups }}</strong>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel">
+                <div class="panel-heading">
+                    <h2>Today's queue</h2>
+                    <span>Patient flow</span>
+                </div>
+                <div class="queue-list">
+                    {% for item in queue_items %}
+                        <div class="queue-item">
+                            <div>
+                                <strong>{{  item.patient.full_name }}</strong>
+                                <p>{{ item.status }}</p>
+                            </div>
+                            <form method="post" action="{% url 'finish_consultation' item.id %}">
+                                {% csrf_token %}
+                                <button type="submit">Consultation Finished</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="panel accent-panel">
+                <div class="panel-heading">
+                    <h2>Quick actions</h2>
+                    <span>Doctor tools</span>
+                </div>
+                <div class="action-list">
+                    <a href="#" class="action-link">View current patient's history</a>
+                    <a href="#" class="action-link">request receptionist</a>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
